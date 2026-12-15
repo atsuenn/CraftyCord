@@ -1,6 +1,10 @@
 import os
 
+from dotenv import load_dotenv
+
 from dataclasses import dataclass
+
+load_dotenv()
 
 def required_env(name: str) -> str:
     value = os.getenv(name)
