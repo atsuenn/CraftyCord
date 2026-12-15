@@ -1,12 +1,14 @@
 import discord
 
 from discord.ext import commands
+from config import Settings
 
 from commands import ServerCommands
 
 class Client(commands.Bot):
-    def __init__(self, i: discord.Intents, commandPrefix: str):
-        super().__init__(command_prefix=commandPrefix, intents=i)
+    def __init__(self, settings: Settings, commandPrefix: str):
+        self.settings = settings
+        super().__init__(command_prefix=commandPrefix, intents=settings.bot_intents)
 
     @commands.Cog.listener()
     async def on_ready(self):

@@ -1,15 +1,15 @@
 import discord
 
 from bot import Client
+from config import Settings
 
 def main():
     print("Intializing Crafty Cord...")
 
-    i = discord.Intents.default()
-    i.message_content = True
+    settings = Settings()
 
-    bot = Client(i=i, commandPrefix="!")
-    bot.run('')
+    bot = Client(settings=settings, commandPrefix="!")
+    bot.run(settings.discord_token)
 
 if __name__ == "__main__":
     main()
