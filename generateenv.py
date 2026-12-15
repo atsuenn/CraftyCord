@@ -11,7 +11,7 @@ env_path.write_text(
             "DISCORD_TOKEN=",
             "CRAFTY_BASE_URL=",
             "CRAFTY_API_KEY=",
-            "",
+            "SERVER_ID=",
         ]
     ),
     encoding="utf-8",
