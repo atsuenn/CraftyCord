@@ -5,7 +5,20 @@ from discord import app_commands
 
 from crafty import Server
 
+class ConfigurationCommands(commands.cog):
+    """
+    Configuration related commands for the bot
+    """
+    def __init__(self, bot):
+        self.bot = bot
+        self.server = Server(bot.settings)
+
+
+
 class ServerCommands(commands.Cog):
+    """
+    Cog that stores all the server related commands
+    """
     def __init__(self, bot):
         self.bot = bot
         self.server = Server(bot.settings)
