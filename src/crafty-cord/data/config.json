@@ -1,8 +1,7 @@
 {
-  "crafty_base_url": "https://example:port/api/v2/",
-  "crafty_api_key": "api-key-goes-here",
-  "server_ids": [
-    "server-id-one",
-    "server-id-two"
-  ]
+    "crafty_base_url": "https://192.168.0.7:8111/api/v2/",
+    "crafty_api_key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJpYXQiOjE3OTczNDczNDIsInRva2VuX2lkIjoxfQ.cN91n3IRZqek8YLkb9-CFDDIEJGRorSyUjVFypcYcT0",
+    "server_ids": [
+        "1ab0e3e0-8a3d-453d-974b-77ac6b0ccd3e"
+    ]
 }

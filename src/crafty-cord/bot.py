@@ -3,6 +3,7 @@ import discord
 from discord.ext import commands
 from config import Settings
 
+from commands import ConfigurationCommands
 from commands import ServerCommands
 from storage import ConfigStore
 
@@ -10,6 +11,7 @@ class Client(commands.Bot):
     def __init__(self, settings: Settings, commandPrefix: str):
         self.settings = settings
         self.config_store = ConfigStore()
+        self.config_store.load_config()
 
         super().__init__(command_prefix=commandPrefix, intents=settings.bot_intents)
 
@@ -21,6 +23,7 @@ class Client(commands.Bot):
 
     
     async def setup_hook(self):
+        await self.add_cog(ConfigurationCommands(self))
         await self.add_cog(ServerCommands(self))
 
         test_server = discord.Object(id=1441473308355723377)
