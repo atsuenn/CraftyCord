@@ -3,10 +3,23 @@ import discord
 from discord.ext import commands
 from discord import app_commands
 
+from crafty import Server
+
 class ServerCommands(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
+        self.server = Server(bot.settings)
 
-    @app_commands.command(name="hello", description="Says hello to the user")
-    async def hello(self, interaction: discord.Interaction):
-        await interaction.response.send_message("Hello World!")
+    @app_commands.command(name="start", description="Starts the server")
+    async def start_server(self, interaction: discord.Interaction):
+
+        self.server.start_server()
+
+        await interaction.response.send_message("Server started!", ephemeral=True)
+
+    @app_commands.command(name="stop", description="Stops the server")
+    async def stop_server(self, interaction: discord.Interaction):
+
+        self.server.stop_server()
+
+        await interaction.response.send_message("Server stopped!", ephemeral=True)
