@@ -33,7 +33,7 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
-          context: ./src/crafty-control
-          file: ./src/crafty-control/Dockerfile
+          context: ./src/crafty-cord
+          file: ./src/crafty-cord/Dockerfile
           push: true
           tags: ${{ env.IMAGE_NAME }}:latest
