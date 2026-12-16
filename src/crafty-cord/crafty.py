@@ -3,7 +3,6 @@ import requests
 class Server():
     def __init__(self, config_store):
         self.config_store = config_store
-        #self.headers = {"Authorization": f"Bearer {self.api_key}"}
 
     def start_server(self, server_id : str):
         print(f"Starting server with ID of {server_id}")
