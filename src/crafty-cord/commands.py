@@ -11,8 +11,12 @@ class ConfigurationCommands(commands.cog):
     """
     def __init__(self, bot):
         self.bot = bot
+        self.config_store = bot.config_store
         self.server = Server(bot.settings)
 
+    @app_commands.command(name="configure", description="Configures the bot")
+    async def configure(self, interaction: discord.Interaction):
+        print("Configure")
 
 
 class ServerCommands(commands.Cog):
@@ -22,6 +26,7 @@ class ServerCommands(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
         self.server = Server(bot.settings)
+
 
     @app_commands.command(name="start", description="Starts the server")
     async def start_server(self, interaction: discord.Interaction):

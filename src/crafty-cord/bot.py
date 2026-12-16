@@ -4,10 +4,13 @@ from discord.ext import commands
 from config import Settings
 
 from commands import ServerCommands
+from storage import ConfigStore
 
 class Client(commands.Bot):
     def __init__(self, settings: Settings, commandPrefix: str):
         self.settings = settings
+        self.config_store = ConfigStore()
+
         super().__init__(command_prefix=commandPrefix, intents=settings.bot_intents)
 
     @commands.Cog.listener()

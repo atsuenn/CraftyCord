@@ -1,0 +1,8 @@
+{
+  "crafty_base_url": "https://example:port/api/v2/",
+  "crafty_api_key": "api-key-goes-here",
+  "server_ids": [
+    "server-id-one",
+    "server-id-two"
+  ]
+}
