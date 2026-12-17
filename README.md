@@ -37,7 +37,11 @@ The rest of the configuration is done via the /configure <action> commands
 
 ## Docker Compose
 
-Create a `compose.yaml` file and replace the image placeholder with the image name and tag you distribute:
+Download the [compose.yaml](./compose.yaml) file
+
+OR
+
+Create your own `compose.yaml` file and replace the image placeholder with the image name and tag you distribute:
 
 ```yaml
 services:
