@@ -1,6 +1,7 @@
 import discord
 import logging
 import asyncio
+import math
 
 from discord.ext import commands
 from discord import app_commands
@@ -293,3 +294,47 @@ class ServerCommands(commands.Cog):
         self.server.update_executable(server_id)
 
         await interaction.response.send_message(f"Updating **{server['name']}'s** executable", ephemeral=True)
+
+    @with_server_id_autocomplete
+    @app_commands.command(name="status", description="Get the status of a server")
+    async def server_status(self, interaction: discord.Interaction, server_id: str):
+        server = next(
+                            (
+                                item for item in self.bot.config_store.server_ids
+                                if item["id"] == server_id
+                            ),
+                            None,
+                        )
+                
+        if server is None:
+            await interaction.response.send_message(
+                "That Server isn't configured.",
+                ephemeral=True,
+                )
+            return
+
+        status_data = self.server.get_info(server_id)
+
+        server_name = status_data["data"]["server_id"]["server_name"]
+        running = status_data["data"]["running"]
+        cpu_usage = status_data["data"]["cpu"]
+        memory_usage = math.floor((float(status_data["data"]["mem"]) / 1000000000) * 100) / 100
+        world_name = status_data["data"]["world_name"]
+        world_size = status_data["data"]["world_size"]
+        people_online = status_data["data"]["online"]
+        max_players = status_data["data"]["max"]
+        version = status_data["data"]["version"]
+
+        if running:
+            color = discord.Color.green()
+        else:
+            color = discord.Color.red()
+
+        description = f"**Server Name:** {server_name}\n**Server ID:** {server_id}\n\n**Online:** {running}\n**CPU Usage:** {cpu_usage}\n**RAM Usage:** {memory_usage}\n**World Name:** {world_name}\n**World Size:** {world_size}\n**Players:** {people_online}/{max_players}\n**Version:** {version}"
+
+        embed = discord.Embed(
+            title="Status", 
+            description=description, 
+            color=color
+            )
+        await interaction.response.send_message(embed=embed)

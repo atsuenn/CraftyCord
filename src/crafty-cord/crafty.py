@@ -13,7 +13,7 @@ class Server():
         """
         print (f"Getting server {server_id}")
 
-        url = f"{self.config_store.base_url}servers/{server_id}"
+        url = f"{self.config_store.base_url}servers/{server_id}/stats"
 
         response = requests.get(url, headers=self.config_store.headers, verify=False)
 
