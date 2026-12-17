@@ -201,3 +201,95 @@ class ServerCommands(commands.Cog):
         self.server.stop_server(server_id)
 
         await interaction.response.send_message(f"Stopping **{server['name']}**", ephemeral=True)
+
+    @with_server_id_autocomplete
+    @app_commands.command(name="restart", description="Restarts the server")
+    async def restart_server(self, interaction: discord.Interaction, server_id: str):
+        server = next(
+                    (
+                        item for item in self.bot.config_store.server_ids
+                        if item["id"] == server_id
+                    ),
+                    None,
+                )
+        
+        if server is None:
+            await interaction.response.send_message(
+                "That Server isn't configured.",
+                ephemeral=True,
+                )
+            return
+
+
+        self.server.restart_server(server_id)
+
+        await interaction.response.send_message(f"Restarting **{server['name']}**", ephemeral=True)
+
+    @with_server_id_autocomplete
+    @app_commands.command(name="kill", description="Kills the server's executable")
+    async def kill_server(self, interaction: discord.Interaction, server_id: str):
+        server = next(
+                    (
+                        item for item in self.bot.config_store.server_ids
+                        if item["id"] == server_id
+                    ),
+                    None,
+                )
+        
+        if server is None:
+            await interaction.response.send_message(
+                "That Server isn't configured.",
+                ephemeral=True,
+                )
+            return
+
+
+        self.server.kill_server(server_id)
+
+        await interaction.response.send_message(f"Killing **{server['name']}'s** process", ephemeral=True)
+
+    @with_server_id_autocomplete
+    @app_commands.command(name="backup", description="Backups the server")
+    async def backup_server(self, interaction: discord.Interaction, server_id: str):
+        server = next(
+                    (
+                        item for item in self.bot.config_store.server_ids
+                        if item["id"] == server_id
+                    ),
+                    None,
+                )
+        
+        if server is None:
+            await interaction.response.send_message(
+                "That Server isn't configured.",
+                ephemeral=True,
+                )
+            return
+
+
+        self.server.backup_server(server_id)
+
+        await interaction.response.send_message(f"Backingup **{server['name']}**", ephemeral=True)
+
+    @with_server_id_autocomplete
+    @app_commands.command(name="update", description="Updates the server's executable")
+    async def update_executable(self, interaction: discord.Interaction, server_id: str):
+        server = next(
+                    (
+                        item for item in self.bot.config_store.server_ids
+                        if item["id"] == server_id
+                    ),
+                    None,
+                )
+        
+        if server is None:
+            await interaction.response.send_message(
+                "That Server isn't configured.",
+                ephemeral=True,
+                )
+            return
+
+
+        self.server.update_executable(server_id)
+
+        await interaction.response.send_message(f"Updating **{server['name']}'s** executable", ephemeral=True)

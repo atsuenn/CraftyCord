@@ -52,7 +52,7 @@ class Server():
         See https://docs.craftycontrol.com/pages/developer-guide/api-reference/v2/ for more info.
         """
 
-        print(f"Restarting server f{"server_id"}")
+        print(f"Restarting server {server_id}")
 
         url = f"{self.config_store.base_url}servers/{server_id}/action/restart_server"
 
@@ -67,7 +67,7 @@ class Server():
 
         print (f"Killing server f{server_id}")
 
-        url = f"{self.config_store.base_url}servers/{server_id}/action/restart_server"
+        url = f"{self.config_store.base_url}servers/{server_id}/action/kill_server"
 
         response = requests.post(url, headers=self.config_store.headers, verify=False)
 
@@ -80,7 +80,7 @@ class Server():
 
         print (f"Backing up {server_id}")
 
-        url = f"{self.config_store.base_url}servers/{server_id}/action/restart_server"
+        url = f"{self.config_store.base_url}servers/{server_id}/action/backup_server"
 
         response = requests.post(url, headers=self.config_store.headers, verify=False)
 

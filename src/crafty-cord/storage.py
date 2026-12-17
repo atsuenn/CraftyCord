@@ -2,17 +2,34 @@ import json
 from pathlib import Path
 from typing import Any
 
+
 CONFIG_PATH = Path("data/config.json")
+
+DEFAULT_CONFIG = {
+    "base_url": "",
+    "api_key": "",
+    "server_ids": [],
+}
 
 class ConfigStore:
     def __init__(self, path: Path = CONFIG_PATH):
         self.path = path
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+
+        if not self.path.exists():
+            self.path.write_text(
+                json.dumps(DEFAULT_CONFIG, indent=4),
+                encoding="utf-8",
+            )
+
         self.base_url = ""
         self.api_key = ""
         self.headers = {}
         self.server_ids: list[dict[str, str]] = []
     
     def load_config(self):
+
+
         if not self.path.exists():
             raise FileNotFoundError(f"Config file not found at {self.path}")
 
