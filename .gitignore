@@ -223,4 +223,5 @@ __marimo__/
 .streamlit/secrets.toml
 
 
-config.json
+
+src/crafty-cord/data/config.json

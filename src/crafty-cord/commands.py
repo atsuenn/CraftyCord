@@ -1,4 +1,6 @@
 import discord
+import logging
+import asyncio
 
 from discord.ext import commands
 from discord import app_commands
@@ -11,14 +13,17 @@ def with_server_id_autocomplete(command):
         server_ids = bot.config_store.server_ids
 
         matches = [
-            server_id
-            for server_id in server_ids
-            if current.casefold() in server_id.casefold()
+            server for server in server_ids
+            if current.casefold() in server["name"].casefold()
+            or current.casefold() in server["id"].casefold()
         ]
 
         return [
-            app_commands.Choice(name=server_id, value=server_id)
-            for server_id in matches[:25]
+            app_commands.Choice(
+            name=f"{server['name']} ({server['id']})"[:100],
+            value=server["id"],
+            )
+            for server in matches[:25]
         ]
 
     command.autocomplete("server_id")(autocomplete)
@@ -34,6 +39,7 @@ class ConfigureModal(discord.ui.Modal):
         super().__init__(title=f"Configure {setting.replace('_', ' ')}")
         self.config_store = config_store
         self.setting = setting
+        self.server = Server(config_store)
         self.action = action
 
         field_details = {
@@ -52,6 +58,7 @@ class ConfigureModal(discord.ui.Modal):
     
     async def on_submit(self, interaction: discord.Interaction):
         value = self.value_input.value.strip()
+        await interaction.response.defer(ephemeral=True)
 
         if self.setting == "base_url":
             self.config_store.base_url = value + "/api/v2/"
@@ -68,25 +75,50 @@ class ConfigureModal(discord.ui.Modal):
             server_ids = self.config_store.server_ids
 
             if self.action == "add":
-                if value in server_ids:
+                if any(server["id"] == value for server in server_ids):
                     message = "That server ID is already configured."
                 else:
-                    server_ids.append(value)
-                    self.config_store.save_config()
-                    message = "Server ID added."
+                    try:
+                        result = await asyncio.to_thread(
+                            self.server.get_info, value,
+                        )
+                    except Exception:
+                        logging.exception("Failed to get server info from Crafty")
+                        await interaction.followup.send(
+                            "Couldn't get info from CraftyContoller. Check bot logs.",
+                            ephemeral=True
+                        )
+                        return
+
+                    # result = await asyncio.to_thread(self.server.get_info(value))
+
+                    server_name = result["data"]["server_name"]
+
+                    if not server_name:
+                        message = "Crafty didn't return a name for that server ID."
+                    else:
+                        server_ids.append({"id": value, "name": server_name})
+                        self.config_store.server_ids = server_ids
+                        self.config_store.save_config()
+                        message = f"Added server **{server_name}**."
 
             elif self.action == "remove":
-                if value not in server_ids:
+                server = next(
+                    (server for server in server_ids if server["id" == value]),
+                    None,
+                )
+
+                if server is None:
                     message = "That server ID is not configured."
                 else:
-                    server_ids.remove(value)
+                    server_ids.remove(server)
+                    self.config_store.server_ids = server_ids
                     self.config_store.save_config()
-                    message = "Server ID removed."
-
+                    message = f"Removed Server **{server['name']}**."
             else:
                 message = "Choose whether to add or remove a server ID."
 
-        await interaction.response.send_message(message, ephemeral=True)
+        await interaction.followup.send(message, ephemeral=True)
 
 
 class ConfigurationCommands(commands.GroupCog, group_name="configure", group_description="Configure bot"):
@@ -128,19 +160,44 @@ class ServerCommands(commands.Cog):
     @with_server_id_autocomplete
     @app_commands.command(name="start", description="Starts the server")
     async def start_server(self, interaction: discord.Interaction, server_id: str):
-        server_ids = self.bot.config_store.server_ids
-        if server_id not in server_ids:
-            await interaction.response.send_message("That server ID is not configured.", ephemeral=True)
+        server = next(
+            (
+                item for item in self.bot.config_store.server_ids
+                if item["id"] == server_id
+            ),
+            None,
+        )
+
+        if server is None:
+            await interaction.response.send_message(
+                "That Server isn't configured.",
+                ephemeral=True,
+            )
             return
 
         self.server.start_server(server_id)
 
-        await interaction.response.send_message("Server started!", ephemeral=True)
+        await interaction.response.send_message(f"Starting **{server['name']}**", ephemeral=True)
 
     @with_server_id_autocomplete
     @app_commands.command(name="stop", description="Stops the server")
     async def stop_server(self, interaction: discord.Interaction, server_id: str):
+        server = next(
+                    (
+                        item for item in self.bot.config_store.server_ids
+                        if item["id"] == server_id
+                    ),
+                    None,
+                )
+        
+        if server is None:
+            await interaction.response.send_message(
+                "That Server isn't configured.",
+                ephemeral=True,
+                )
+            return
+
 
         self.server.stop_server(server_id)
 
-        await interaction.response.send_message("Server stopped!", ephemeral=True)
+        await interaction.response.send_message(f"Stopping **{server['name']}**", ephemeral=True)

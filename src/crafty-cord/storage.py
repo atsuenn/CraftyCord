@@ -10,7 +10,7 @@ class ConfigStore:
         self.base_url = ""
         self.api_key = ""
         self.headers = {}
-        self.server_ids = []
+        self.server_ids: list[dict[str, str]] = []
     
     def load_config(self):
         if not self.path.exists():
@@ -22,7 +22,13 @@ class ConfigStore:
         self.base_url = data.get("crafty_base_url")
         self.api_key = data.get("crafty_api_key")
         self.headers = {"Authorization": f"Bearer {self.api_key}"}
-        self.server_ids = data.get("server_ids", [])
+
+        raw_ids = data.get("server_ids", [])
+        self.server_ids = [
+            {"id": item, "name": item} if isinstance(item, str) else item
+            for item in raw_ids
+        ]
+
 
     def save_config(self):
         data = {
