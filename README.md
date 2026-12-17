@@ -52,4 +52,4 @@ services:
 
 # License
 
-This project is using the GNU GPLv3 License, for more info please go to [LICENSE.md](LICENSE.md)
+This project is using the GNU GPLv3 License, for more info please go to [LICENSE](LICENSE)
