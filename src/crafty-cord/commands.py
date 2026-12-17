@@ -93,7 +93,7 @@ class ConfigureModal(discord.ui.Modal):
 
                     # result = await asyncio.to_thread(self.server.get_info(value))
 
-                    server_name = result["data"]["server_name"]
+                    server_name = result["data"]["server_id"]["server_name"]
 
                     if not server_name:
                         message = "Crafty didn't return a name for that server ID."
