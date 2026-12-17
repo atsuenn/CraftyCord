@@ -1,0 +1,8 @@
+services:
+  crafycord:
+    container_name: CraftyCord
+    image: ghcr.io/atsuenn/craftycord:latest
+    environment:
+      - DISCORD_TOKEN=YOUR_TOKEN_HERE
+    restart: unless-stopped
+    network_mode: bridge
